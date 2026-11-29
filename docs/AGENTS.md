@@ -151,17 +151,17 @@ translated = cube.translate(Qvector((1, 0, 0, 0)))
 
 ### Test Files
 
-All modules have corresponding test files in `tests/`:
+The maintained suite lives in `tests/`.
 
 **Unit Tests:**
-- `test_vectors.py`: Basic Vector and Qvector tests (14 tests)
-- `test_vector_advanced.py`: Advanced Vector methods - rotations, spherical coordinates, unit vectors, norm0, Svector (5 tests)
-- `test_tetrahedron.py`: Tetrahedron calculation tests (10 tests)
-- `test_triangle.py`: Triangle calculation tests (4 tests)
-- `test_conversion.py`: Coordinate conversion tests (8 tests)
-- `test_polyhedra.py`: Polyhedron tests (12 tests)
-- `test_visualization.py`: Basic visualization tests (4 tests)
-- `test_coverage_gaps.py`: Coverage-gap tests (parametrized; raises line coverage to ~99%)
+- `test_vectors.py`: Basic Vector and Qvector tests
+- `test_vector_advanced.py`: Advanced Vector methods - rotations, spherical coordinates, unit vectors, norm0, Svector
+- `test_tetrahedron.py`: Tetrahedron calculation tests
+- `test_triangle.py`: Triangle calculation tests
+- `test_conversion.py`: Coordinate conversion tests
+- `test_polyhedra.py`: Polyhedron tests
+- `test_visualization.py`: Basic visualization tests
+- `test_coverage_gaps.py`: Standalone and parametrized pytest cases
 
 **Comprehensive Tests:**
 - `test_functional_comprehensive.py`: Comprehensive functional verification
@@ -171,27 +171,24 @@ All modules have corresponding test files in `tests/`:
 
 ### Test Execution
 
-From the **repository root** (recommended: [uv](https://github.com/astral-sh/uv)):
+Run the full suite from the **repository root**.
 
 ```bash
-uv sync --all-extras
-uv run python -m unittest discover tests
-# or
-uv run python -m pytest tests/
-# or
-uv run python scripts/test_runner.py
+uv run --locked --all-extras python -m pytest tests/
 ```
 
-Plain Python equivalent:
+For a pip environment, install both extras and use the same pytest selection.
 
 ```bash
 pip install -e ".[dev,visualization]"
-python -m unittest discover tests
+python -m pytest tests/
 ```
+
+The [test guide](../tests/README.md) describes the `unittest` subset.
 
 Tests that import `ivm_xyz.visualization` are **skipped** when `matplotlib` is not installed.
 
-Generate comprehensive test report:
+Generate a report for the `unittest` subset and documentation checks.
 ```bash
 uv run python scripts/generate_comprehensive_report.py
 ```
@@ -206,7 +203,7 @@ uv run python scripts/verify_documentation.py
 The `scripts/` directory contains utility scripts for development and maintenance:
 
 ### `scripts/test_runner.py`
-Comprehensive test runner with detailed logging and reporting. Resolves the repository root, `chdir`s there (so it works if invoked from another directory), discovers `tests/` with the correct `top_level_dir`, and writes `outputs/reports/test_report.txt` and `outputs/logs/test_results.log`.
+Runs the `unittest.TestCase` subset with detailed logging. Resolves the repository root, `chdir`s there (so it works if invoked from another directory), discovers `tests/` with the correct `top_level_dir`, and writes `outputs/reports/test_report.txt` and `outputs/logs/test_results.log`.
 
 **Usage (from any directory, with uv):**
 ```bash
@@ -214,12 +211,9 @@ uv run python scripts/test_runner.py
 ```
 
 ### `scripts/generate_comprehensive_report.py`
-Generates comprehensive test reports including:
-- Main test suite results
-- Comprehensive test module results
-- Documentation verification
-- Module structure verification
-- Test coverage summary
+Generates a report combining `unittest` discovery, the selected
+comprehensive test modules and documentation verification. Use the full pytest
+command to measure package coverage.
 
 **Usage:**
 ```bash
@@ -263,26 +257,26 @@ The package implements:
 
 ### Running Tests
 
-1. **Quick test run:**
+1. **Full suite**
    ```bash
-   uv run --extra dev python -m unittest discover tests
+   uv run --locked --all-extras python -m pytest tests/
    ```
 
-2. **Comprehensive test with logging:**
+2. **`unittest` subset with logging**
    ```bash
-   uv run python scripts/test_runner.py
+   uv run --locked --all-extras python scripts/test_runner.py
    ```
 
-3. **Generate full test report:**
+3. **`unittest` and documentation report**
    ```bash
    uv run python scripts/generate_comprehensive_report.py
    ```
 
 ### Verifying Changes
 
-1. **Run tests:**
+1. **Run the full suite**
    ```bash
-   uv run python scripts/test_runner.py
+   uv run --locked --all-extras python -m pytest tests/
    ```
 
 2. **Verify documentation:**

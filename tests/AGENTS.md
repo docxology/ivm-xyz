@@ -2,7 +2,7 @@
 
 ## Layout
 
-- `test_*.py` — discovered by `unittest` / `pytest` (see [pyproject.toml](../pyproject.toml) `[tool.pytest.ini_options]`).
+- `test_*.py` — pytest collects the full suite. The `unittest` subset covers `TestCase` classes. See [test commands](README.md) and the [pytest configuration](../pyproject.toml).
 - `_support/` — not a test package prefix; contains `optional_deps` (matplotlib probe) and `fixtures` (shared geometry).
 
 ## Skips

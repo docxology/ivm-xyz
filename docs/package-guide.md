@@ -162,8 +162,8 @@ ivm_xyz/
 
 The `scripts/` directory contains utility scripts for development:
 
-- **`scripts/test_runner.py`**: Run tests with detailed logging and reporting
-- **`scripts/generate_comprehensive_report.py`**: Generate comprehensive test reports
+- **`scripts/test_runner.py`**: Run the `unittest.TestCase` subset with detailed logging
+- **`scripts/generate_comprehensive_report.py`**: Report on `unittest` and documentation checks
 - **`scripts/verify_documentation.py`**: Verify documentation matches implementation
 
 For more information, see [docs/AGENTS.md](AGENTS.md#utility-scripts).
@@ -173,18 +173,15 @@ For more information, see [docs/AGENTS.md](AGENTS.md#utility-scripts).
 From the **repository root**:
 
 ```bash
-# Recommended (uv, all extras for visualization tests)
-uv sync --locked --all-extras
-uv run python -m unittest discover tests
-# or
-uv run python -m pytest tests/
+# Full suite, including visualization tests
+uv run --locked --all-extras python -m pytest tests/
 
-# Test runner (writes under outputs/logs/ and outputs/reports/)
-uv run python scripts/test_runner.py
+# Optional unittest subset with logs and reports
+uv run --locked --all-extras python scripts/test_runner.py
 
-# Reports / doc verification
-uv run python scripts/generate_comprehensive_report.py
-uv run python scripts/verify_documentation.py
+# Additional reports and documentation checks
+uv run --locked --all-extras python scripts/generate_comprehensive_report.py
+uv run --locked --all-extras python scripts/verify_documentation.py
 ```
 
 With **pip** only, install at least `pytest` and `matplotlib` to match CI-style runs, or expect visualization-related tests to be **skipped**.
@@ -193,11 +190,11 @@ The suite includes unit modules (`test_vectors.py`, `test_tetrahedron.py`, …) 
 
 ### Coverage, type checking and linting
 
-The same checks that run in CI (see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) can be run locally:
+The tracked [CI workflow](../.github/workflows/ci.yml) configures these checks. Run them locally from the repository root.
 
 ```bash
-# Tests with coverage (CI enforces a 95% floor; check current coverage with this command)
-uv run python -m pytest tests/ --cov=ivm_xyz --cov-report=term-missing
+# Tests with coverage at the configured 95% floor
+uv run --locked --all-extras python -m pytest tests/ --cov=ivm_xyz --cov-report=term-missing --cov-fail-under=95
 
 # Static type checking (the package ships py.typed)
 uv run mypy
