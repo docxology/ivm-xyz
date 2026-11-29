@@ -1,12 +1,26 @@
 # `tests/`
 
-Run the full suite from the **repository root** with the `dev` extra. The
-coverage-gap tests import `pytest` during discovery with either runner.
+Run the full suite from the **repository root**. Pytest collects both
+`unittest.TestCase` classes and the standalone functions and parametrized cases
+in [`test_coverage_gaps.py`](test_coverage_gaps.py).
 
 ```bash
-uv run --extra dev pytest tests/
-uv run --extra dev python -m unittest discover tests
+uv run --locked --extra dev --extra visualization python -m pytest tests/
 ```
+
+Omit `--extra visualization` to run without the visualization extra. Tests that
+require `matplotlib` skip when it is unavailable.
+
+Use the following command for the `unittest.TestCase` subset. Both collectors
+import the coverage-gap module, so discovery still needs the `dev` extra.
+
+```bash
+uv run --locked --extra dev --extra visualization python -m unittest discover tests
+```
+
+The [logging runner](../scripts/test_runner.py) uses the same subset. The
+[report generator](../scripts/generate_comprehensive_report.py) also uses
+`unittest` and adds documentation checks.
 
 To run an individual `unittest` module without extras:
 
