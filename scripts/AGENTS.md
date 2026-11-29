@@ -17,9 +17,9 @@
 ## Commands (from root)
 
 ```bash
-uv run python scripts/test_runner.py
-uv run python scripts/verify_documentation.py
-uv run python scripts/generate_comprehensive_report.py
+uv run --locked --extra dev python scripts/test_runner.py
+uv run --locked --extra visualization python scripts/verify_documentation.py
+uv run --locked --extra dev --extra visualization python scripts/generate_comprehensive_report.py
 ```
 
 ## Not packaged

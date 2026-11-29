@@ -190,12 +190,12 @@ Tests that import `ivm_xyz.visualization` are **skipped** when `matplotlib` is n
 
 Generate a report for the `unittest` subset and documentation checks.
 ```bash
-uv run python scripts/generate_comprehensive_report.py
+uv run --locked --extra dev --extra visualization python scripts/generate_comprehensive_report.py
 ```
 
 Verify documentation:
 ```bash
-uv run python scripts/verify_documentation.py
+uv run --locked --extra visualization python scripts/verify_documentation.py
 ```
 
 ## Utility Scripts
@@ -205,9 +205,9 @@ The `scripts/` directory contains utility scripts for development and maintenanc
 ### `scripts/test_runner.py`
 Runs the `unittest.TestCase` subset with detailed logging. Resolves the repository root, `chdir`s there (so it works if invoked from another directory), discovers `tests/` with the correct `top_level_dir`, and writes `outputs/reports/test_report.txt` and `outputs/logs/test_results.log`.
 
-**Usage (from any directory, with uv):**
+Run from the repository root.
 ```bash
-uv run python scripts/test_runner.py
+uv run --locked --extra dev python scripts/test_runner.py
 ```
 
 ### `scripts/generate_comprehensive_report.py`
@@ -217,7 +217,7 @@ command to measure package coverage.
 
 **Usage:**
 ```bash
-uv run python scripts/generate_comprehensive_report.py
+uv run --locked --extra dev --extra visualization python scripts/generate_comprehensive_report.py
 ```
 
 ### `scripts/verify_documentation.py`
@@ -226,11 +226,11 @@ Verifies that documentation matches implementation:
 - Verifies all documented functions exist
 - Validates module structure
 - Checks README examples
-- Skips `ivm_xyz.visualization` imports when `matplotlib` is not installed
+- Checks visualization imports using the `visualization` extra
 
 **Usage:**
 ```bash
-uv run python scripts/verify_documentation.py
+uv run --locked --extra visualization python scripts/verify_documentation.py
 ```
 
 ## Mathematical Background
@@ -269,7 +269,7 @@ The package implements:
 
 3. **`unittest` and documentation report**
    ```bash
-   uv run python scripts/generate_comprehensive_report.py
+   uv run --locked --extra dev --extra visualization python scripts/generate_comprehensive_report.py
    ```
 
 ### Verifying Changes
@@ -281,7 +281,7 @@ The package implements:
 
 2. **Verify documentation:**
    ```bash
-   uv run python scripts/verify_documentation.py
+   uv run --locked --extra visualization python scripts/verify_documentation.py
    ```
 
 3. **Check imports:**
