@@ -4,8 +4,8 @@ The manuscript checks coordinate conversion across the Cartesian octants and
 measures a regular tetrahedron using the public APIs. The replay writes a
 numerical receipt and a native plot.
 
-Install Git, uv, Pandoc with matching pandoc-crossref, and XeLaTeX. From the
-IVM-XYZ checkout, use a separate Template checkout.
+Install Git, uv, Pandoc with matching pandoc-crossref, XeLaTeX, and BibTeX.
+From the IVM-XYZ checkout, use a separate Template checkout.
 
 ```sh
 template_dir=/absolute/path/to/template
