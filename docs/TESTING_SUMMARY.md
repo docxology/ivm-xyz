@@ -127,8 +127,8 @@ All test files are located in the `tests/` directory:
 Additional commands (from the repository root):
 
 ```bash
-uv run python scripts/generate_comprehensive_report.py
-uv run python scripts/verify_documentation.py
+uv run --locked --extra dev --extra visualization python scripts/generate_comprehensive_report.py
+uv run --locked --extra visualization python scripts/verify_documentation.py
 ```
 
 ### Files written by scripts
