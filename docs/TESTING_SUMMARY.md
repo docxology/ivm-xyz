@@ -5,38 +5,27 @@
 From the **repository root**:
 
 ```bash
-uv sync --all-extras
-uv run python -m unittest discover tests
-# or: uv run python -m pytest tests/
-uv run python scripts/test_runner.py
+uv run --locked --all-extras python -m pytest tests/
 ```
 
-- **`uv sync --all-extras`** pulls `numpy`, `dev` (e.g. `pytest`), and **`visualization`** (`matplotlib`, `imageio`). Full discovery needs `dev`. Without `matplotlib`, the suite skips visualization tests.
-- **`scripts/test_runner.py`** resolves the repository root, `chdir`s there, discovers `tests/` with the correct `top_level_dir`, and writes `outputs/logs/test_results.log` and `outputs/reports/test_report.txt`.
+- The command installs the locked `dev` and `visualization` extras. See the [test guide](../tests/README.md) for a run without the visualization extra.
+- **`scripts/test_runner.py`** runs the `unittest.TestCase` subset and writes `outputs/logs/test_results.log` and `outputs/reports/test_report.txt`.
 - **`scripts/generate_comprehensive_report.py`** writes **`outputs/reports/COMPREHENSIVE_TEST_REPORT.md`** (large generated file; gitignored except [outputs/README.md](../outputs/README.md)).
 
 ## Overview
 
-The package is covered by `unittest` modules under `tests/` (see file list below). Re-run the commands above to refresh counts; older fixed numbers in this file are illustrative.
-
-## Test execution snapshot
-
-Run `uv run --extra dev pytest tests/ -q` or `uv run --extra dev python -m unittest discover tests` for current counts. With **all** extras the suite collects **112** tests (111 passed / 1 skipped, 2026-08-31 snapshot below); without **matplotlib**, visualization cases are **skipped** (so totals differ).
-
-**Verified 2026-08-31** (`uv run pytest tests/ -q`, exit 0): **111 passed, 1 skipped**. The per-file counts below are illustrative of what each file covers, not a live tally; the command above is authoritative.
-
-The sections below describe **what** is covered, not a frozen historical run.
+The suite under `tests/` includes `unittest.TestCase` classes and standalone pytest functions. The full pytest command above gives current counts.
 
 ### Comprehensive Test Modules
 
-#### 1. Visualization Tests (7 tests)
+#### 1. Visualization Tests
 - ✅ Plotter initialization
 - ✅ Static plot generation (Tetrahedron, Cube, Octahedron)
 - ✅ Multiple polyhedra handling
 - ✅ Animation error handling
 - ✅ File creation verification
 
-#### 2. Import Verification Tests (8 tests)
+#### 2. Import Verification Tests
 - ✅ Package-level imports
 - ✅ Core module imports
 - ✅ Conversion module imports
@@ -46,7 +35,7 @@ The sections below describe **what** is covered, not a frozen historical run.
 - ✅ All __init__.py exports
 - ✅ Import usage functionality
 
-#### 3. Functional Verification Tests (7 tests)
+#### 3. Functional Verification Tests
 - ✅ Vector operations (addition, subtraction, multiplication, dot, cross, length, rotation)
 - ✅ Qvector operations (all operations verified)
 - ✅ Tetrahedron calculations (unit, different edges, large/small values, XYZ conversion)
@@ -55,7 +44,7 @@ The sections below describe **what** is covered, not a frozen historical run.
 - ✅ Polyhedra operations (creation, scaling, translation)
 - ✅ Edge counting functions (multiple frequencies tested)
 
-#### 4. Integration Tests (5 tests)
+#### 4. Integration Tests
 - ✅ XYZ -> IVM workflow
 - ✅ Polyhedra -> Visualization workflow
 - ✅ Example scripts execution
@@ -87,22 +76,20 @@ The sections below describe **what** is covered, not a frozen historical run.
 All test files are located in the `tests/` directory:
 
 **Unit Tests:**
-- ✅ `tests/test_vectors.py` - 14 tests
-- ✅ `tests/test_tetrahedron.py` - 10 tests
-- ✅ `tests/test_triangle.py` - 4 tests
-- ✅ `tests/test_conversion.py` - 8 tests
-- ✅ `tests/test_polyhedra.py` - 12 tests
-- ✅ `tests/test_visualization.py` - 4 tests
-- ✅ `tests/test_vector_advanced.py` - 5 tests (rotations, spherical, unit, norm0, Svector)
-- ✅ `tests/test_coverage_gaps.py` - 19 tests (parametrized)
+- ✅ `tests/test_vectors.py`
+- ✅ `tests/test_tetrahedron.py`
+- ✅ `tests/test_triangle.py`
+- ✅ `tests/test_conversion.py`
+- ✅ `tests/test_polyhedra.py`
+- ✅ `tests/test_visualization.py`
+- ✅ `tests/test_vector_advanced.py` — rotations, spherical, unit, norm0, Svector
+- ✅ `tests/test_coverage_gaps.py` — parametrized
 
 **Comprehensive Tests:**
-- ✅ `tests/test_functional_comprehensive.py` - 7 tests
-- ✅ `tests/test_imports_comprehensive.py` - 8 tests
-- ✅ `tests/test_integration_comprehensive.py` - 5 tests
-- ✅ `tests/test_visualization_comprehensive.py` - 7 tests
-
-**Total**: 12 test files; live count is 111 passed / 1 skipped as of 2026-08-31 (see snapshot above; re-run the command for current numbers).
+- ✅ `tests/test_functional_comprehensive.py`
+- ✅ `tests/test_imports_comprehensive.py`
+- ✅ `tests/test_integration_comprehensive.py`
+- ✅ `tests/test_visualization_comprehensive.py`
 
 ## Key Verifications
 

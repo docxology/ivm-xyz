@@ -75,12 +75,7 @@ from ivm_xyz.visualization import PolyhedronPlotter, DEFAULT_PLOT_OUTPUT_DIR  # 
 Run from the **repository root** (see [TESTING_SUMMARY.md](TESTING_SUMMARY.md)):
 
 ```bash
-uv sync --all-extras
-uv run python -m unittest discover tests
-# or
-uv run pytest tests/
-# or
-uv run python scripts/test_runner.py
+uv run --locked --all-extras python -m pytest tests/
 ```
 
 Visualization tests are **skipped** when `matplotlib` is not installed.

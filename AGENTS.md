@@ -20,13 +20,13 @@ Use **[docs/AGENTS.md](docs/AGENTS.md)** for module layout, utility scripts, wor
 
 ## Tests
 
+Run the full suite from the repository root.
+
 ```bash
-# From repository root (required for scripts/test_runner.py)
-uv sync --all-extras
-uv run pytest tests/
-# or
-uv run python -m unittest discover tests
+uv run --locked --all-extras python -m pytest tests/
 ```
+
+See the [test guide](tests/README.md) for the `unittest` subset and the reporting commands.
 
 Visualization and any import of `ivm_xyz.visualization` require **matplotlib** (optional extra `visualization` in [pyproject.toml](pyproject.toml)).
 

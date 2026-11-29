@@ -14,7 +14,7 @@
 - Use test-driven development (TDD) approach
 - Use real data analysis - no mock methods
 - Tests should be in the `tests/` directory
-- Run tests with: `python -m pytest tests/` or `python -m unittest discover tests`
+- Run the full suite from the repository root with `uv run --locked --all-extras python -m pytest tests/`.
 
 ## Module Organization
 
