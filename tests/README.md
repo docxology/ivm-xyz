@@ -8,6 +8,10 @@ in [`test_coverage_gaps.py`](test_coverage_gaps.py).
 uv run --locked --extra dev --extra visualization python -m pytest tests/
 ```
 
+uv uses the repository's [Python 3.15 development pin](../.python-version).
+Add `--python 3.14` to `uv run` to reproduce the same locked suite on Python
+3.14.
+
 Omit `--extra visualization` to run without the visualization extra. Tests that
 require `matplotlib` skip when it is unavailable.
 

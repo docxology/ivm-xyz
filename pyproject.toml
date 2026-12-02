@@ -82,3 +82,11 @@ ignore_missing_imports = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 no_implicit_optional = true
+
+[tool.uv]
+# Select locked CPython 3.15 wheels while keeping the older Python resolutions.
+constraint-dependencies = [
+    "contourpy>=1.4.0; python_version >= '3.15'",
+    "kiwisolver>=1.5.1; python_version >= '3.15'",
+    "numpy>=2.5.5; python_version >= '3.15'",
+]
