@@ -89,8 +89,8 @@ class Polyhedron:
         unique = set()
 
         for f in self.faces:
-            for pair in zip(f, f[1:] + (f[0],)):
-                unique.add(tuple(sorted(pair)))
+            for first, second in zip(f, f[1:] + (f[0],)):
+                unique.add((second, first) if second < first else (first, second))
 
         for edge in unique:
             edges.append(Edge(self.vertexes[edge[0]], self.vertexes[edge[1]]))
