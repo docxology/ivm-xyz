@@ -25,7 +25,8 @@ Complete guide to all documentation in the IVM-XYZ package.
 ## Manuscript and release records
 
 - [Reproduce the coordinate and volume manuscript](manuscript/README.md).
-- [Read the release history](releases/CHANGELOG.md).
+- [Find release notes and current package metadata](releases/README.md).
+- [Read the historical manuscript assessment](archive/README.md).
 - [Follow current maintenance work](roadmap.md).
 
 ## Documentation Files
