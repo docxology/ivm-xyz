@@ -1,7 +1,7 @@
 # IVM-XYZ
 
 [![CI](https://github.com/docxology/ivm-xyz/actions/workflows/ci.yml/badge.svg)](https://github.com/docxology/ivm-xyz/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11 or newer](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](releases/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Coverage](https://img.shields.io/badge/coverage-95%25%20floor%20(CI%20enforced)-brightgreen.svg)](#testing)
@@ -10,7 +10,7 @@
 
 A powerful Python package for computational geometry, providing tools for working with both XYZ (Cartesian) and IVM (Isotropic Vector Matrix / Quadray) coordinate systems. Inspired by R. Buckminster Fuller's Synergetics.
 
-![IVM-XYZ computational geometry architecture: Cartesian Vector and Quadray Qvector primitives, bidirectional XYZ-IVM conversion, exact synergetic tetravolumes, Concentric Hierarchy solids, and 3D plotting](assets/overview.svg)
+![IVM-XYZ computational geometry architecture: Cartesian Vector and Quadray Qvector primitives, bidirectional XYZ-IVM conversion, normalized tetravolumes, Concentric Hierarchy solids, and 3D plotting](assets/overview.svg)
 
 ## Features
 
@@ -31,7 +31,8 @@ cd ivm-xyz
 uv sync --locked --all-extras
 ```
 
-`uv sync` uses **`uv.lock`** when present for pinned dependency resolution.
+`uv sync` uses the repository's [Python 3.15 development default](../.python-version)
+and installs the dependencies pinned in `uv.lock`.
 
 ### From source (pip)
 
@@ -76,12 +77,16 @@ v3 = Vector((0, 0, 1))
 # Calculate tetrahedron volume
 ivm_vol, xyz_vol = make_tet(v1, v2, v3)
 print(f"IVM Volume: {ivm_vol:.6f}")
-print(f"XYZ Volume: {xyz_vol:.6f}")
+print(f"Package XYZ Volume: {xyz_vol:.6f}")
 
 # Or create from edge lengths
 tet = Tetrahedron(1, 1, 1, 1, 1, 1)
 print(f"Unit tetrahedron IVM volume: {tet.ivm_volume():.6f}")
 ```
+
+The package's XYZ-scaled volume divides the IVM volume by `S3`. The
+[manuscript](manuscript/04_discussion.md) describes the determinant volume in
+cubic coordinate units.
 
 ### Coordinate Conversion
 

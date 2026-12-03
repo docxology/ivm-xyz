@@ -71,6 +71,8 @@ class Polyhedron:
             newverts[v] = self.vertexes[v] + vector
         newme = type(self)()
         newme.vertexes = newverts
+        if hasattr(self, "volume"):
+            newme.volume = self.volume
         if hasattr(self, "center"):
             newme.center = self.center + vector
         newme.edges = newme._distill()

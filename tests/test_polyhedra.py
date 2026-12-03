@@ -72,6 +72,15 @@ class TestPolyhedron(unittest.TestCase):
         translated = tet.translate(translation)
         self.assertIsInstance(translated, Tetrahedron)
 
+    def test_translation_preserves_scaled_volume(self):
+        """Translate a scaled tetrahedron without resetting its volume."""
+        from ivm_xyz.core.vectors import Qvector
+
+        scaled = Tetrahedron().scale(2.0)
+        translated = scaled.translate(Qvector((1, 0, 0, 0)))
+        self.assertIsInstance(translated, Tetrahedron)
+        self.assertEqual(translated.volume, 8.0)
+
 
 class TestEdgeCounting(unittest.TestCase):
     """Test cases for edge counting functions."""
