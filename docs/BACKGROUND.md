@@ -57,7 +57,7 @@ The package provides comprehensive vector operations including:
 - **Bidirectional**: Seamless conversion between XYZ and IVM coordinate systems
 
 ### Polyhedra Operations
-- **Transformations**: Scale and translate operations with volume preservation
+- **Transformations** scale the volume by the cube of the scale factor and preserve it during translation.
 - **Edge Extraction**: Automatic edge generation from face definitions
 - **Concentric Hierarchy**: All polyhedra follow Buckminster Fuller's volume relationships
 
