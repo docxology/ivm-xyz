@@ -792,9 +792,14 @@ ivm_vol = tet.ivm_volume()  # 1.0 for unit tetrahedron
 
 ###### `xyz_volume()`
 
-Calculate volume in XYZ units (converted from IVM).
+Return the package's XYZ-scaled volume by dividing the IVM volume by `S3`.
 
-**Returns**: `float` - Volume in XYZ units
+The regular unit-edge tetrahedron has a package XYZ volume of approximately
+`0.942809`. Its Cartesian determinant volume is approximately `0.117851`
+cubic coordinate units. See the [manuscript discussion](manuscript/04_discussion.md)
+for the two conventions.
+
+**Returns**: `float` - Volume on the package's XYZ scale
 
 **Mathematical Formula**:
 ```
@@ -1184,7 +1189,7 @@ Translate polyhedron by a vector.
 **Algorithm**:
 1. Translates all vertices: `new_vertex = old_vertex + vector`
 2. Translates center: `new_center = old_center + vector`
-3. Preserves volume
+3. Copies the current volume, including any earlier scaling
 4. Regenerates edges
 
 **Operators**: Can also use `+` or `polyhedron + vector`
@@ -1194,10 +1199,11 @@ Translate polyhedron by a vector.
 from ivm_xyz.polyhedra import Cube
 from ivm_xyz.core.vectors import Qvector
 
-cube = Cube()
+scaled = Cube().scale(2.0)
 translation = Qvector((1, 0, 0, 0))
-translated = cube.translate(translation)
-# Or: translated = cube + translation
+translated = scaled.translate(translation)
+assert translated.volume == scaled.volume
+# Or: translated = scaled + translation
 ```
 
 ###### `_distill()` (Internal Method)
