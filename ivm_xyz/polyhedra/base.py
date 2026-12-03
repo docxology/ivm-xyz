@@ -87,17 +87,12 @@ class Polyhedron:
         Returns:
             list: List of Edge objects
         """
-        edges = []
-        unique = set()
-
-        for f in self.faces:
-            for first, second in zip(f, f[1:] + (f[0],)):
-                unique.add((second, first) if second < first else (first, second))
-
-        for edge in unique:
-            edges.append(Edge(self.vertexes[edge[0]], self.vertexes[edge[1]]))
-
-        return edges
+        unique = {
+            (second, first) if second < first else (first, second)
+            for face in self.faces
+            for first, second in zip(face, face[1:] + (face[0],))
+        }
+        return [Edge(self.vertexes[first], self.vertexes[second]) for first, second in unique]
 
 
 class Edge:
