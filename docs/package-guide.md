@@ -31,7 +31,7 @@ cd ivm-xyz
 uv sync --locked --all-extras
 ```
 
-`uv sync` uses the repository's [Python 3.15 development default](../.python-version)
+`uv sync` uses the repository's [CPython 3.15.2 development default](../.python-version)
 and installs the dependencies pinned in `uv.lock`.
 
 ### From source (pip)
