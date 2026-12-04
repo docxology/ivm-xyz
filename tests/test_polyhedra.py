@@ -72,6 +72,16 @@ class TestPolyhedron(unittest.TestCase):
         translated = tet.translate(translation)
         self.assertIsInstance(translated, Tetrahedron)
 
+    def test_scaling_transforms_a_translated_center(self):
+        from ivm_xyz.core.vectors import Qvector
+
+        offset = Qvector((1, 0, 0, 0))
+        transformed = Tetrahedron().translate(offset).scale(2)
+        self.assertEqual(transformed.center.coords, (offset * 2).coords)
+        vertices = [vertex.xyz().xyz for vertex in transformed.vertexes.values()]
+        for axis, center_coord in enumerate(transformed.center.xyz().xyz):
+            self.assertAlmostEqual(center_coord, sum(v[axis] for v in vertices) / len(vertices))
+
     def test_translation_preserves_scaled_volume(self):
         """Translate a scaled tetrahedron without resetting its volume."""
         from ivm_xyz.core.vectors import Qvector
