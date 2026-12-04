@@ -1162,7 +1162,7 @@ Scale polyhedron by a factor.
 **Algorithm**:
 1. Scales all vertices: `new_vertex = old_vertex * scalefactor`
 2. Scales volume: `new_volume = old_volume * scalefactor³`
-3. Preserves center
+3. Scales the center about the origin along with the vertices
 4. Regenerates edges
 
 **Operators**: Can also use `*` or `scalefactor * polyhedron`

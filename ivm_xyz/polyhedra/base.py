@@ -48,7 +48,7 @@ class Polyhedron:
         if hasattr(self, "volume"):
             newme.volume = self.volume * (scalefactor**3)
         if hasattr(self, "center"):
-            newme.center = self.center
+            newme.center = self.center * scalefactor
         if hasattr(self, "name"):
             newme.name = self.name
         newme.edges = newme._distill()
