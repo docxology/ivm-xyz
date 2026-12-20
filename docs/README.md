@@ -8,6 +8,7 @@ Project documentation: API, modules, background, structure, and agent-oriented w
 |------|-------------|
 | [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) | Topic / use-case index; maintenance checklist |
 | [AGENTS.md](AGENTS.md) | Full agent / developer guide (workflows, paths, `uv`, outputs) |
+| [API index](api/README.md) | Exported names, module boundaries, and the geometry replay |
 | [API.md](API.md) | Class and function reference (signatures) |
 | [MODULES.md](MODULES.md) | Per-module narrative and `AGENTS` links by subfolder |
 | [STRUCTURE.md](STRUCTURE.md) | Tree layout and import examples |
