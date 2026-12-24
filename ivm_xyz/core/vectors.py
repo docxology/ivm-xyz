@@ -106,7 +106,7 @@ class Vector:
         """
         r, phi, theta = vAxis.spherical()
         newv = self.rotz(-theta).roty(phi)
-        newv = newv.rotz(-deg)
+        newv = newv.rotz(deg)
         newv = newv.roty(-phi).rotz(theta)
         return type(self)(newv.xyz)
 
@@ -144,21 +144,10 @@ class Vector:
         """
         r = self.length()
 
-        if self.x == 0:
-            if self.y == 0:
-                theta = 0.0
-            elif self.y < 0:
-                theta = -90.0
-            else:
-                theta = 90.0
+        if self.x == 0 and self.y == 0:
+            theta = 0.0
         else:
-            theta = degrees(math.atan(self.y / self.x))
-            if self.x < 0 and self.y == 0:
-                theta = 180
-            elif self.x < 0 and self.y < 0:
-                theta = 180 - theta
-            elif self.x < 0 and self.y > 0:
-                theta = -(180 + theta)
+            theta = degrees(math.atan2(self.y, self.x))
 
         if r == 0:
             phi = 0.0

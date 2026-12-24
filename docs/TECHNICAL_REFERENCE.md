@@ -243,6 +243,9 @@ z = r × cos(phi)
 **ImportError**:
 - `PolyhedronPlotter.animate_polyhedron()`: Raised when `imageio` is not installed
 
+**ValueError**:
+- `Tetrahedron`: Raised when any edge length is not a finite positive number, or when the edge lengths cannot form a valid tetrahedron
+
 **TypeError**:
 - Vector operations: Raised when incompatible types are used
 - Coordinate conversion: Raised when wrong number of arguments provided
@@ -257,7 +260,7 @@ z = r × cos(phi)
 ### Edge Cases
 
 - **Zero Vector**: `Vector((0, 0, 0))` has length 0, cannot compute unit vector
-- **Degenerate Tetrahedron**: May produce zero or negative volume if edges don't form valid tetrahedron
+- **Degenerate Tetrahedron**: Produces zero volume when the edges are geometrically valid but coplanar; an impossible edge set raises `ValueError`
 - **Degenerate Triangle**: May produce zero or negative area if edges don't form valid triangle
 - **Spherical Coordinates**: `phi=0` or `phi=180` requires special handling for `theta`
 

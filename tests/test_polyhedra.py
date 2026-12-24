@@ -91,6 +91,18 @@ class TestPolyhedron(unittest.TestCase):
         self.assertIsInstance(translated, Tetrahedron)
         self.assertEqual(translated.volume, 8.0)
 
+    def test_negative_scale_keeps_volume_positive_and_center_aligned(self):
+        """Reflecting a polyhedron must not produce a negative volume."""
+        from ivm_xyz.core.vectors import Qvector
+
+        offset = Qvector((1, 0, 0, 0))
+        reflected = Cube().translate(offset).scale(-2)
+        self.assertEqual(reflected.volume, 24)
+        self.assertEqual(reflected.center.coords, (offset * -2).coords)
+        vertices = [vertex.xyz().xyz for vertex in reflected.vertexes.values()]
+        for axis, center_coord in enumerate(reflected.center.xyz().xyz):
+            self.assertAlmostEqual(center_coord, sum(v[axis] for v in vertices) / len(vertices))
+
 
 class TestEdgeCounting(unittest.TestCase):
     """Test cases for edge counting functions."""

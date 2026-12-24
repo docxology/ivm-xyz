@@ -62,6 +62,41 @@ class TestPolyhedronPlotter(unittest.TestCase):
         self.assertTrue(os.path.exists(file_path))
         self.assertGreater(os.path.getsize(file_path), 0)
 
+    @unittest.skipUnless(HAS_IMAGEIO, "imageio required for animation")
+    def test_animate_multiple_polyhedra_creates_independent_gifs(self):
+        """Concurrent workers must each produce a complete, independent GIF."""
+        import imageio.v2 as imageio
+
+        cube_vertices = [
+            (-1, -1, -1),
+            (1, -1, -1),
+            (1, 1, -1),
+            (-1, 1, -1),
+            (-1, -1, 1),
+            (1, -1, 1),
+            (1, 1, 1),
+            (-1, 1, 1),
+        ]
+        cube_faces = [
+            (0, 1, 2, 3),
+            (4, 5, 6, 7),
+            (0, 1, 5, 4),
+            (1, 2, 6, 5),
+            (2, 3, 7, 6),
+            (3, 0, 4, 7),
+        ]
+        self.plotter.add_polyhedron(SIMPLE_TET_VERTICES, SIMPLE_TET_FACES, "Tetrahedron", "tet.gif")
+        self.plotter.add_polyhedron(cube_vertices, cube_faces, "Cube", "cube.gif")
+        self.plotter.animate_polyhedron(save=True)
+
+        for name in ("tet.gif", "cube.gif"):
+            with self.subTest(file=name):
+                path = os.path.join(self.temp_dir, name)
+                self.assertTrue(os.path.exists(path))
+                self.assertGreater(os.path.getsize(path), 0)
+                with imageio.get_reader(path) as reader:
+                    self.assertEqual(sum(1 for _ in reader), 180)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,7 @@ Tests for advanced Vector methods not covered in basic tests.
 """
 
 import unittest
-from math import sqrt, isclose
+from math import cos, isclose, radians, sin, sqrt
 from ivm_xyz.core.vectors import Vector, Qvector, Svector
 
 
@@ -64,6 +64,54 @@ class TestVectorAdvanced(unittest.TestCase):
         v3 = Vector((0, 0, 0))
         r, phi, theta = v3.spherical()
         self.assertAlmostEqual(r, 0.0, places=5)
+
+    def test_spherical_theta_covers_all_quadrants(self):
+        """Spherical theta uses atan2 quadrants rather than mirroring negative x."""
+        expected = {
+            (1, 1, 0): 45.0,
+            (-1, 1, 0): 135.0,
+            (-1, -1, 0): -135.0,
+            (1, -1, 0): -45.0,
+        }
+        for coords, theta in expected.items():
+            with self.subTest(coords=coords):
+                self.assertAlmostEqual(Vector(coords).spherical()[2], theta, places=10)
+
+    def test_spherical_roundtrip_preserves_negative_x_vectors(self):
+        """XYZ -> spherical -> XYZ must round-trip vectors in negative-x quadrants."""
+        for coords in [(-1, 1, 0), (-1, -1, 0), (-2, 3, 1), (-4, -5, -2)]:
+            with self.subTest(coords=coords):
+                r, phi, theta = Vector(coords).spherical()
+                phi_rad, theta_rad = radians(phi), radians(theta)
+                reconstructed = (
+                    r * cos(theta_rad) * sin(phi_rad),
+                    r * sin(theta_rad) * sin(phi_rad),
+                    r * cos(phi_rad),
+                )
+                for actual, wanted in zip(reconstructed, coords):
+                    self.assertAlmostEqual(actual, wanted, places=10)
+
+    def test_svector_roundtrip_preserves_negative_x_vectors(self):
+        """Svector must not mirror vectors with x < 0 and y != 0."""
+        for coords in [(-1, 1, 0), (-1, -1, 0)]:
+            with self.subTest(coords=coords):
+                sv = Svector(coords)
+                for actual, wanted in zip(sv.xyz, coords):
+                    self.assertAlmostEqual(actual, wanted, places=10)
+
+    def test_rotaxis_matches_rodrigues_for_negative_x_axes(self):
+        """Rotation about negative-x axes follows the right-hand rule."""
+        axis = Vector((-1, 2, 0))
+        rotated = Vector((1, 0, 0)).rotaxis(axis, 90)
+        expected = (1 / 5, -2 / 5, -2 / axis.length())
+        for actual, wanted in zip(rotated.xyz, expected):
+            self.assertAlmostEqual(actual, wanted, places=6)
+
+        axis = Vector((-1, -2, 0))
+        rotated = Vector((1, 0, 0)).rotaxis(axis, 90)
+        expected = (1 / 5, 2 / 5, 2 / axis.length())
+        for actual, wanted in zip(rotated.xyz, expected):
+            self.assertAlmostEqual(actual, wanted, places=6)
 
     def test_vector_unit(self):
         """Test unit vector calculation."""

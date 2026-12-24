@@ -46,7 +46,7 @@ class Polyhedron:
         newme = type(self)()
         newme.vertexes = newverts
         if hasattr(self, "volume"):
-            newme.volume = self.volume * (scalefactor**3)
+            newme.volume = self.volume * (abs(scalefactor) ** 3)
         if hasattr(self, "center"):
             newme.center = self.center * scalefactor
         if hasattr(self, "name"):

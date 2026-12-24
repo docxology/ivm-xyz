@@ -89,6 +89,35 @@ class TestTetrahedron(unittest.TestCase):
         ivm_vol, xyz_vol = make_tet(5 * q, 2 * p, 2 * r)
         self.assertAlmostEqual(ivm_vol, 20.0, places=7)
 
+    def test_impossible_edge_set_raises(self):
+        """An impossible edge set must raise instead of returning a complex volume."""
+        with self.assertRaises(ValueError):
+            Tetrahedron(1, 1, 10, 1, 1, 1).ivm_volume()
+
+    def test_non_positive_and_non_finite_edges_rejected(self):
+        """Edge lengths must be finite positive numbers."""
+        invalid = [
+            (-1, 1, 1, 1, 1, 1),
+            (1, 1, 1, 1, 1, 0),
+            (float("nan"), 1, 1, 1, 1, 1),
+            (1, 1, 1, 1, 1, float("inf")),
+        ]
+        for edges in invalid:
+            with self.subTest(edges=edges):
+                with self.assertRaises(ValueError):
+                    Tetrahedron(*edges)
+
+    def test_degenerate_tetrahedron_returns_real_zero(self):
+        """Coplanar edges produce a real zero volume."""
+        v0 = Vector((1, 0, 0))
+        v1 = Vector((0.5, sqrt(3) / 2, 0))
+        v2 = Vector((0.5, sqrt(3) / 6, 0))
+        ivm_vol, xyz_vol = make_tet(v0, v1, v2)
+        self.assertIsInstance(ivm_vol, float)
+        self.assertIsInstance(xyz_vol, float)
+        self.assertAlmostEqual(ivm_vol, 0.0, places=5)
+        self.assertAlmostEqual(xyz_vol, 0.0, places=5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -15,6 +15,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.backends.backend_agg import FigureCanvasAgg  # noqa: E402
+from matplotlib.figure import Figure  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 
 # Maximum number of threads for parallel processing
@@ -118,7 +120,7 @@ class PolyhedronPlotter:
         plt.close(fig)
 
     @staticmethod
-    def _render_frame(fig: "plt.Figure") -> "np.ndarray":
+    def _render_frame(fig: Figure) -> "np.ndarray":
         """
         Render a drawn matplotlib figure to an ``(H, W, 3)`` uint8 RGB array.
 
@@ -158,7 +160,10 @@ class PolyhedronPlotter:
 
             images: List[Any] = []
             for angle in range(0, 360, 2):
-                fig = plt.figure(figsize=(10, 8))
+                # Use an object-oriented Agg figure so each worker owns its
+                # figure state instead of sharing the thread-unsafe pyplot registry.
+                fig = Figure(figsize=(10, 8))
+                FigureCanvasAgg(fig)
                 ax = fig.add_subplot(111, projection="3d")
 
                 vtx = [[vertices[i] for i in face] for face in faces]
@@ -181,11 +186,10 @@ class PolyhedronPlotter:
                 ax.set_zlim([min(v[2] for v in vertices) - 1, max(v[2] for v in vertices) + 1])
 
                 ax.view_init(30, angle)
-                plt.title(title, fontsize=14, fontweight="bold")
-                plt.tight_layout()
+                ax.set_title(title, fontsize=14, fontweight="bold")
+                fig.tight_layout()
 
                 images.append(self._render_frame(fig))
-                plt.close(fig)
 
             # Duration is milliseconds per frame; `fps` was deprecated by imageio.
             imageio.mimsave(
