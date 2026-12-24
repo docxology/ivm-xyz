@@ -7,6 +7,7 @@ See: http://www.grunch.net/synergetics/quadvols.html
 
 from __future__ import annotations
 
+from math import isfinite
 from typing import TYPE_CHECKING, Tuple
 
 from ivm_xyz.core.constants import S3
@@ -38,7 +39,14 @@ class Tetrahedron:
         Args:
             a, b, c: Three edges from one vertex
             d, e, f: Remaining three edges (opposite face)
+
+        Raises:
+            ValueError: If any edge length is not a finite, positive number.
         """
+        edges = (a, b, c, d, e, f)
+        if not all(isfinite(edge) and edge > 0 for edge in edges):
+            raise ValueError("Tetrahedron edge lengths must be finite positive numbers")
+
         self.a, self.a2 = a, a**2
         self.b, self.b2 = b, b**2
         self.c, self.c2 = c, c**2
@@ -54,9 +62,14 @@ class Tetrahedron:
 
         Returns:
             float: Volume in IVM units
+
+        Raises:
+            ValueError: If the edge lengths cannot form a tetrahedron.
         """
-        ivmvol = ((self._addopen() - self._addclosed() - self._addopposite()) / 2) ** 0.5
-        return ivmvol
+        radicand = (self._addopen() - self._addclosed() - self._addopposite()) / 2
+        if radicand < 0:
+            raise ValueError("Tetrahedron edge lengths do not form a valid tetrahedron")
+        return radicand**0.5
 
     def xyz_volume(self) -> float:
         """
