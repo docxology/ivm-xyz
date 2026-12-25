@@ -103,7 +103,12 @@ class Vector:
         Realign rotation axis with Z-axis, realign self accordingly,
         rotate by deg (counterclockwise) around Z, resume original
         orientation (undo realignment).
+
+        Raises:
+            ValueError: If vAxis has zero length.
         """
+        if vAxis.length() == 0:
+            raise ValueError("Rotation axis must have non-zero length")
         r, phi, theta = vAxis.spherical()
         newv = self.rotz(-theta).roty(phi)
         newv = newv.rotz(deg)

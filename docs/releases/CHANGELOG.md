@@ -61,6 +61,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `uv.lock` refreshed to current compatible patch/minor releases
   (`numpy` 2.5.4, `matplotlib` 3.11.2, `mypy` 2.4.0, `flake8` 7.4.1,
   `coverage` 7.17.0, `fonttools` 4.67.0, `imageio` 2.38.1, …).
+- CI dependency installation now uses `uv sync --locked`, so every job tests
+  the committed lockfile.
+- `PolyhedronPlotter.animate_polyhedron` now streams frames directly to the
+  GIF writer instead of buffering all 180 frames per worker, bounding peak
+  memory by the active frame buffers. Calling it with no registered polyhedra
+  is now a no-op instead of raising an executor error.
+- `Vector.rotaxis` now rejects a zero-length rotation axis with a clear
+  `ValueError` instead of silently rotating about the Z-axis.
+- `Tetrahedron.ivm_volume` now treats a numerically negative radicand within
+  `1e-12` relative tolerance as the degenerate zero-volume case, so thin and
+  coplanar valid tetrahedra no longer raise while impossible edge sets still do.
+- `Triangle` now validates finite positive edge lengths and the triangle
+  inequality at construction, raising `ValueError` instead of producing bogus
+  positive areas or raw `math.sqrt` errors. Degenerate `a + b == c` edges
+  produce zero area.
 - `PolyhedronPlotter.animate_polyhedron` no longer crashes on matplotlib ≥ 3.10:
   the removed `FigureCanvas.tostring_rgb` API is replaced with `buffer_rgba`.
 - Worker-thread exceptions in `animate_polyhedron` are now surfaced instead of

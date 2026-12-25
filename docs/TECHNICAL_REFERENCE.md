@@ -227,7 +227,7 @@ z = r × cos(phi)
 
 1. **Reuse Vector Objects**: Create once, use multiple times
 2. **Batch Operations**: Use `add_polyhedron()` for multiple animations
-3. **Parallel Processing**: Animation automatically uses parallel processing
+3. **Parallel Processing**: Animation automatically uses parallel processing and streams each rendered frame directly to the GIF writer, so peak memory is bounded by active frame buffers rather than the full frame count
 4. **Edge Counting**: Use the closed-form functions in `ivm_xyz.polyhedra.edge_counting` (`a007531`, `a035006`, `a300758`) for better performance; `ivm_xyz.polyhedra` re-exports only the iterative `*_edges` helpers
 
 ---
@@ -245,6 +245,8 @@ z = r × cos(phi)
 
 **ValueError**:
 - `Tetrahedron`: Raised when any edge length is not a finite positive number, or when the edge lengths cannot form a valid tetrahedron
+- `Triangle`: Raised when any edge length is not a finite positive number, or when the edges violate the triangle inequality
+- `Vector.rotaxis()`: Raised when the rotation axis has zero length
 
 **TypeError**:
 - Vector operations: Raised when incompatible types are used
@@ -255,13 +257,13 @@ z = r × cos(phi)
 - **Vector initialization**: Accepts any iterable of 3 numbers
 - **Qvector initialization**: Accepts any iterable of 4 numbers
 - **Tetrahedron**: All edge lengths must be positive numbers
-- **Triangle**: All edge lengths must be positive numbers (triangle inequality not enforced)
+- **Triangle**: All edge lengths must be finite positive numbers and satisfy the triangle inequality (equality is allowed as a degenerate zero-area triangle)
 
 ### Edge Cases
 
 - **Zero Vector**: `Vector((0, 0, 0))` has length 0, cannot compute unit vector
 - **Degenerate Tetrahedron**: Produces zero volume when the edges are geometrically valid but coplanar; an impossible edge set raises `ValueError`
-- **Degenerate Triangle**: May produce zero or negative area if edges don't form valid triangle
+- **Degenerate Triangle**: Edge sets with `a + b == c` are accepted and produce zero area; impossible edge sets raise `ValueError`
 - **Spherical Coordinates**: `phi=0` or `phi=180` requires special handling for `theta`
 
 ---
@@ -286,6 +288,7 @@ z = r × cos(phi)
 - **Normalization**: Qvector normalization ensures mathematical consistency
 - **Length Calculations**: Uses dot product for numerical stability
 - **Angle Calculations**: Uses `acos` with rounding to prevent domain errors
+- **Tetrahedron Volume**: A radicand that is negative within a relative tolerance of `1e-12` of the sum of its term magnitudes is treated as the degenerate zero-volume case. This absorbs catastrophic cancellation for thin or coplanar valid tetrahedra while still rejecting impossible edge sets.
 
 ---
 

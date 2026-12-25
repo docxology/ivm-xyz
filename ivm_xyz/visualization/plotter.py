@@ -139,9 +139,15 @@ class PolyhedronPlotter:
         Create animated GIFs of polyhedra in the list.
 
         Uses parallel processing across multiple CPU threads (up to MAX_THREADS).
+        Frames are streamed directly to the GIF writer as they are rendered, so
+        peak memory is bounded by the active frame buffers rather than the full
+        frame count. Calling this method with no registered polyhedra is a no-op.
 
         Args:
             save: Boolean indicating whether to save the animations
+
+        Raises:
+            ImportError: If ``imageio`` is not installed.
         """
         try:
             import imageio
@@ -149,6 +155,9 @@ class PolyhedronPlotter:
             raise ImportError(
                 "imageio is required for animation. Install with: pip install imageio"
             )
+
+        if not self.polyhedrons:
+            return
 
         num_threads = min(len(self.polyhedrons), MAX_THREADS)
 
@@ -158,45 +167,48 @@ class PolyhedronPlotter:
             title = polyhedron["title"]
             file_name = polyhedron["file_name"]
 
-            images: List[Any] = []
-            for angle in range(0, 360, 2):
-                # Use an object-oriented Agg figure so each worker owns its
-                # figure state instead of sharing the thread-unsafe pyplot registry.
-                fig = Figure(figsize=(10, 8))
-                FigureCanvasAgg(fig)
-                ax = fig.add_subplot(111, projection="3d")
-
-                vtx = [[vertices[i] for i in face] for face in faces]
-
-                poly = Poly3DCollection(
-                    vtx, facecolors="skyblue", linewidths=0.5, edgecolors="darkblue", alpha=0.5
-                )
-                ax.add_collection3d(poly)
-
-                for i, (x, y, z) in enumerate(vertices):
-                    ax.scatter(x, y, z, color="darkred", s=100, edgecolors="black", zorder=5)
-                    ax.text(x, y, z, f"V{i+1} ({x}, {y}, {z})", color="black")
-
-                ax.set_xlabel("X Axis", fontsize=12)
-                ax.set_ylabel("Y Axis", fontsize=12)
-                ax.set_zlabel("Z Axis", fontsize=12)
-
-                ax.set_xlim([min(v[0] for v in vertices) - 1, max(v[0] for v in vertices) + 1])
-                ax.set_ylim([min(v[1] for v in vertices) - 1, max(v[1] for v in vertices) + 1])
-                ax.set_zlim([min(v[2] for v in vertices) - 1, max(v[2] for v in vertices) + 1])
-
-                ax.view_init(30, angle)
-                ax.set_title(title, fontsize=14, fontweight="bold")
-                fig.tight_layout()
-
-                images.append(self._render_frame(fig))
-
+            output_path = os.path.join(self.output_folder, file_name)
             # Duration is milliseconds per frame; `fps` was deprecated by imageio.
-            imageio.mimsave(
-                os.path.join(self.output_folder, file_name),
-                images,
-                duration=1000 / ANIMATION_FPS,
-            )
+            writer = imageio.get_writer(output_path, duration=1000 / ANIMATION_FPS)
+            try:
+                for angle in range(0, 360, 2):
+                    # Use an object-oriented Agg figure so each worker owns its
+                    # figure state instead of sharing the thread-unsafe pyplot registry.
+                    fig = Figure(figsize=(10, 8))
+                    FigureCanvasAgg(fig)
+                    ax = fig.add_subplot(111, projection="3d")
+
+                    vtx = [[vertices[i] for i in face] for face in faces]
+
+                    poly = Poly3DCollection(
+                        vtx,
+                        facecolors="skyblue",
+                        linewidths=0.5,
+                        edgecolors="darkblue",
+                        alpha=0.5,
+                    )
+                    ax.add_collection3d(poly)
+
+                    for i, (x, y, z) in enumerate(vertices):
+                        ax.scatter(x, y, z, color="darkred", s=100, edgecolors="black", zorder=5)
+                        ax.text(x, y, z, f"V{i+1} ({x}, {y}, {z})", color="black")
+
+                    ax.set_xlabel("X Axis", fontsize=12)
+                    ax.set_ylabel("Y Axis", fontsize=12)
+                    ax.set_zlabel("Z Axis", fontsize=12)
+
+                    ax.set_xlim([min(v[0] for v in vertices) - 1, max(v[0] for v in vertices) + 1])
+                    ax.set_ylim([min(v[1] for v in vertices) - 1, max(v[1] for v in vertices) + 1])
+                    ax.set_zlim([min(v[2] for v in vertices) - 1, max(v[2] for v in vertices) + 1])
+
+                    ax.view_init(30, angle)
+                    ax.set_title(title, fontsize=14, fontweight="bold")
+                    fig.tight_layout()
+
+                    writer.append_data(self._render_frame(fig))
+                    plt.close(fig)
+            finally:
+                writer.close()
 
         if save:
             with ThreadPoolExecutor(max_workers=num_threads) as executor:

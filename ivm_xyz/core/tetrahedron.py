@@ -15,6 +15,13 @@ from ivm_xyz.core.constants import S3
 if TYPE_CHECKING:
     from ivm_xyz.core.vectors import Vector
 
+# Relative tolerance used to treat a numerically negative volume radicand as
+# the zero-volume degenerate case instead of an impossible edge set. The Euler
+# radicand is a degree-6 expression, so flat shapes lose precision; their
+# residual is many orders of magnitude smaller relative to the term scale than
+# an impossible edge set (e.g. ~1e-17 vs ~0.4).
+VOLUME_RELATIVE_TOLERANCE = 1e-12
+
 
 class Tetrahedron:
     """
@@ -61,13 +68,21 @@ class Tetrahedron:
         Uses Euler's formula for tetrahedron volume calculation.
 
         Returns:
-            float: Volume in IVM units
+            float: Volume in IVM units. Valid but numerically flat tetrahedra
+                with a radicand within ``VOLUME_RELATIVE_TOLERANCE`` of zero
+                return ``0.0``.
 
         Raises:
             ValueError: If the edge lengths cannot form a tetrahedron.
         """
-        radicand = (self._addopen() - self._addclosed() - self._addopposite()) / 2
+        addopen = self._addopen()
+        addclosed = self._addclosed()
+        addopposite = self._addopposite()
+        radicand = (addopen - addclosed - addopposite) / 2
         if radicand < 0:
+            scale = addopen + addclosed + addopposite
+            if -radicand <= VOLUME_RELATIVE_TOLERANCE * scale:
+                return 0.0
             raise ValueError("Tetrahedron edge lengths do not form a valid tetrahedron")
         return radicand**0.5
 
