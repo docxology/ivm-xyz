@@ -63,6 +63,12 @@ class TestPolyhedronPlotter(unittest.TestCase):
         self.assertGreater(os.path.getsize(file_path), 0)
 
     @unittest.skipUnless(HAS_IMAGEIO, "imageio required for animation")
+    def test_animate_polyhedron_empty_is_noop(self):
+        """animate_polyhedron(save=True) with no polyhedra must not crash."""
+        self.plotter.animate_polyhedron(save=True)
+        self.assertEqual(os.listdir(self.temp_dir), [])
+
+    @unittest.skipUnless(HAS_IMAGEIO, "imageio required for animation")
     def test_animate_multiple_polyhedra_creates_independent_gifs(self):
         """Concurrent workers must each produce a complete, independent GIF."""
         import imageio.v2 as imageio

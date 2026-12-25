@@ -53,6 +53,31 @@ class TestTriangle(unittest.TestCase):
         # Using Heron's formula: s = 6, area = sqrt(6*3*2*1) = sqrt(36) = 6
         self.assertAlmostEqual(area, 6.0, places=5)
 
+    def test_non_positive_and_non_finite_edges_rejected(self):
+        """Triangle edge lengths must be finite positive numbers."""
+        invalid = [
+            (-1, 1, 1),
+            (0, 1, 1),
+            (1, -1, -1),
+            (float("nan"), 1, 1),
+            (float("inf"), 1, 1),
+        ]
+        for edges in invalid:
+            with self.subTest(edges=edges):
+                with self.assertRaises(ValueError):
+                    Triangle(*edges)
+
+    def test_impossible_triangle_rejected(self):
+        """Edges violating the triangle inequality must raise clearly."""
+        with self.assertRaises(ValueError):
+            Triangle(1, 1, 10)
+
+    def test_degenerate_triangle_has_zero_area(self):
+        """Collinear edge lengths are allowed and produce zero area."""
+        tri = Triangle(1, 1, 2)
+        self.assertEqual(tri.ivm_area(), 0.0)
+        self.assertEqual(tri.xyz_area(), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

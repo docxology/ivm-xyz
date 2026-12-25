@@ -4,13 +4,17 @@ Triangle class for calculating areas in IVM and XYZ coordinate systems.
 
 from __future__ import annotations
 
-from math import sqrt
+from math import isfinite, sqrt
 from typing import TYPE_CHECKING, Tuple
 
 from ivm_xyz.core.constants import S3
 
 if TYPE_CHECKING:
     from ivm_xyz.core.vectors import Vector
+
+# Relative tolerance for the floating-point triangle-inequality check so that
+# collinear inputs computed through vector lengths are accepted as degenerate.
+TRIANGLE_RELATIVE_TOLERANCE = 1e-12
 
 
 class Triangle:
@@ -32,7 +36,17 @@ class Triangle:
             a: First edge length
             b: Second edge length
             c: Third edge length
+
+        Raises:
+            ValueError: If any edge is not finite and positive, or if the
+                edges violate the triangle inequality.
         """
+        edges = (a, b, c)
+        if not all(isfinite(edge) and edge > 0 for edge in edges):
+            raise ValueError("Triangle edge lengths must be finite positive numbers")
+        longest = max(edges)
+        if longest > (a + b + c - longest) * (1 + TRIANGLE_RELATIVE_TOLERANCE):
+            raise ValueError("Triangle edge lengths violate the triangle inequality")
         self.a = a
         self.b = b
         self.c = c
@@ -41,13 +55,15 @@ class Triangle:
         """
         Calculate area using the IVM system.
 
-        Uses Heron's formula for area calculation.
+        Uses Heron's formula for area calculation. Degenerate triangles whose
+        longest edge equals the sum of the other two return ``0.0``.
 
         Returns:
             float: Area in IVM units
         """
         s = (self.a + self.b + self.c) / 2
-        return sqrt(s * (s - self.a) * (s - self.b) * (s - self.c))
+        product = s * (s - self.a) * (s - self.b) * (s - self.c)
+        return sqrt(max(product, 0.0))
 
     def xyz_area(self) -> float:
         """

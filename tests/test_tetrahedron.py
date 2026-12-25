@@ -3,7 +3,7 @@ Tests for Tetrahedron class.
 """
 
 import unittest
-from math import sqrt
+from math import isfinite, sqrt
 from ivm_xyz.core.tetrahedron import Tetrahedron, make_tet
 from ivm_xyz.core.vectors import Vector, Qvector
 from ivm_xyz.core.constants import D, R, PHI, ROOT2, ROOT3
@@ -117,6 +117,26 @@ class TestTetrahedron(unittest.TestCase):
         self.assertIsInstance(xyz_vol, float)
         self.assertAlmostEqual(ivm_vol, 0.0, places=5)
         self.assertAlmostEqual(xyz_vol, 0.0, places=5)
+
+    def test_thin_tetrahedron_is_not_rejected(self):
+        """A valid but thin tetrahedron must return a finite nonnegative volume."""
+        v0 = Vector((1, 0, 0))
+        v1 = Vector((0, 1, 0))
+        v2 = Vector((0, 0, 1e-8))
+        ivm_vol, xyz_vol = make_tet(v0, v1, v2)
+        self.assertTrue(isfinite(ivm_vol))
+        self.assertTrue(isfinite(xyz_vol))
+        self.assertGreaterEqual(ivm_vol, 0.0)
+        self.assertGreaterEqual(xyz_vol, 0.0)
+
+    def test_coplanar_tetrahedron_from_issue_returns_zero(self):
+        """Coplanar points with valid triangular faces return zero volume."""
+        v0 = Vector((-5, 5, 3))
+        v1 = Vector((4, -4, -2))
+        v2 = Vector((-4, 4, 5))
+        ivm_vol, xyz_vol = make_tet(v0, v1, v2)
+        self.assertEqual(ivm_vol, 0.0)
+        self.assertEqual(xyz_vol, 0.0)
 
 
 if __name__ == "__main__":

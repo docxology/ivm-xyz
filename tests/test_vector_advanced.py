@@ -113,6 +113,11 @@ class TestVectorAdvanced(unittest.TestCase):
         for actual, wanted in zip(rotated.xyz, expected):
             self.assertAlmostEqual(actual, wanted, places=6)
 
+    def test_rotaxis_zero_axis_raises(self):
+        """A zero-length rotation axis is undefined and must raise."""
+        with self.assertRaises(ValueError):
+            Vector((1, 0, 0)).rotaxis(Vector((0, 0, 0)), 90)
+
     def test_vector_unit(self):
         """Test unit vector calculation."""
         # Test unit vector

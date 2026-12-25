@@ -34,7 +34,7 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Sync dependencies (dev + visualization)
-        run: uv sync --python ${{ matrix.python-version }} --extra dev --extra visualization
+        run: uv sync --locked --python ${{ matrix.python-version }} --extra dev --extra visualization
 
       - name: Run tests with coverage
         env:
@@ -57,7 +57,7 @@ jobs:
       # Visualization extra is required so mypy sees matplotlib's real types
       # (the buffer_rgba type: ignore would otherwise register as unused).
       - name: Sync dev + visualization dependencies
-        run: uv sync --extra dev --extra visualization
+        run: uv sync --locked --extra dev --extra visualization
 
       - name: Verify lockfile freshness
         run: uv lock --check
@@ -84,5 +84,5 @@ jobs:
 
       - name: Audit locked dependencies for known vulnerabilities
         run: |
-          uv sync --all-extras
+          uv sync --locked --all-extras
           uvx pip-audit --skip-editable

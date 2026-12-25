@@ -267,6 +267,9 @@ Rotate vector around an arbitrary axis by specified degrees.
 
 **Returns**: `Vector` - Rotated vector
 
+**Raises**:
+- `ValueError`: If `vAxis` has zero length
+
 **Algorithm**:
 1. Realign rotation axis with Z-axis
 2. Realign vector accordingly
@@ -905,6 +908,9 @@ Initialize triangle with three edge lengths.
 - `c` (float): Third edge length
 
 **Returns**: `Triangle` instance
+
+**Raises**:
+- `ValueError`: If any edge length is not finite and positive, or if the edges violate the triangle inequality
 
 **Example**:
 ```python
@@ -1717,12 +1723,13 @@ Create animated GIFs of all polyhedra in the `polyhedrons` list.
 
 **Behavior**:
 1. Uses parallel processing (ThreadPoolExecutor) with up to `MAX_THREADS` threads
-2. For each polyhedron in the list:
+2. Returns immediately without writing files when no polyhedra are registered
+3. For each polyhedron in the list:
    - Creates 180 frames (360 degrees / 2 degrees per frame)
    - Rotates view angle from 0 to 360 degrees
    - Converts each frame to image array
-   - Saves as animated GIF using imageio
-3. Uses 20 FPS for animation speed
+   - Streams each frame directly to the animated GIF writer using imageio, keeping peak memory bounded by active frame buffers
+4. Uses 20 FPS for animation speed
 
 **Requirements**:
 - Requires `imageio` package (raises ImportError if not available)
