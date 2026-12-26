@@ -25,3 +25,11 @@ Project documentation: API, modules, background, structure, and agent-oriented w
 **Examples and orchestrators:** [../examples/AGENTS.md](../examples/AGENTS.md), [../examples/orchestrators/README.md](../examples/orchestrators/README.md); optional env [IVM_XYZ_OUTPUT_ROOT](AGENTS.md) (see [examples/orchestrators/config.py](../examples/orchestrators/config.py)).
 
 The [repository README](../README.md) links to the package guide for the narrative quick start. See [AGENTS.md](AGENTS.md) for the same map with workflow commands.
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v0.2.0](releases/v0.2.0.md)
