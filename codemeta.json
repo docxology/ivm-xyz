@@ -1,0 +1,18 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ivm-xyz",
+  "description": "Convert between XYZ and IVM geometric spaces",
+  "version": "0.2.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/docxology/ivm-xyz",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26",
+  "dateModified": "2026-12-26"
+}

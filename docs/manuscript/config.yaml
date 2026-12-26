@@ -17,3 +17,6 @@ render:
     slides: false
     docx: false
     epub: false
+
+# Canonical ordered manuscript sections (docxology public-repository standard).
+files: ["00_abstract.md", "01_background.md", "02_methods.md", "03_results.md", "04_discussion.md", "99_references.md"]

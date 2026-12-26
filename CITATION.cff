@@ -9,3 +9,4 @@ authors:
 repository-code: "https://github.com/docxology/ivm-xyz"
 abstract: "Python computational geometry package for converting between XYZ Cartesian and IVM quadray (Isotropic Vector Matrix) coordinates — exact volume and area calculations, Buckminster Fuller's Synergetics concentric hierarchy of polyhedra, and matplotlib 3D visualization, with a test suite."
 license: MIT
+version: "0.2.0"

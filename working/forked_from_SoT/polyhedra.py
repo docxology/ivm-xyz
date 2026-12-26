@@ -10,7 +10,7 @@ Update May 13:  Added Octahedron, Mite, Coupler
 
 """
 import sys
-sys.path.append("/Users/mac/Documents/Python5")
+# legacy local development path removed for public compliance
 
 import qrays
 from math import sqrt
