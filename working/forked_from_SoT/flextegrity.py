@@ -1,4 +1,13 @@
 
+
+def _symbol(label):
+    """Resolve a single-letter vertex vector from this module without eval()."""
+    key = str(label).strip().upper()
+    if len(key) != 1 or not key.isalpha() or key not in globals():
+        raise ValueError(f"unsupported vertex label: {label!r}")
+    return globals()[key]
+
+
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -244,7 +253,7 @@ class Cube (Polyhedron):
         verts = {}
         for vert_label in "abcdefgh":
             # keep the uppercase A-Z universe (namespace) unobstructed
-            verts[vert_label] = eval(vert_label.upper())
+            verts[vert_label] = _symbol(vert_label)
                 
         self.name = "Cube"
         self.volume = 3  # per Concentric Hierarchy
@@ -313,7 +322,7 @@ class Octahedron (Polyhedron):
         verts = {}
         for vert_label in "ijklmn":
             # keep the uppercase A-Z universe unobstructed
-            verts[vert_label] = eval(vert_label.upper())
+            verts[vert_label] = _symbol(vert_label)
 
         self.name = "Octahedron"
         self.volume = 4  # per Concentric Hierarchy
@@ -343,7 +352,7 @@ class RD (Polyhedron):
             verts = {}
             for vert_label in "abcdefghijklmn":
                 # keep the uppercase A-Z universe unobstructed
-                verts[vert_label] = eval(vert_label.upper())
+                verts[vert_label] = _symbol(vert_label)
                 
             self.name = "RD"
             self.volume = 6  # per Concentric Hierarchy
@@ -510,7 +519,7 @@ class Struts(Polyhedron):
         # print("Suppressing disconnected edges")
         for f in self.faces:
             # print(f, self.center)
-            neighbor = self.center + eval(f[1][0].upper()) + eval(f[1][1].upper())
+            neighbor = self.center + _symbol(f[1][0]) + _symbol(f[1][1])
             # print("Neighbor=", neighbor)
             for layer in IVM:
                 if neighbor in IVM[layer]:

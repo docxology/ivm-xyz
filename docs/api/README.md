@@ -20,3 +20,5 @@ The [geometry replay](../reproduce_geometry.py) generates the numerical
 receipt at `output/data/ivm-coordinate-evidence.json`. It also stages the
 tetrahedron plot and its registry under `output/figures/` before Template
 renders the manuscript.
+
+- [Generated API index](index.md)
