@@ -1,13 +1,3 @@
-
-
-def _symbol(label):
-    """Resolve a single-letter vertex vector from this module without eval()."""
-    key = str(label).strip().upper()
-    if len(key) != 1 or not key.isalpha() or key not in globals():
-        raise ValueError(f"unsupported vertex label: {label!r}")
-    return globals()[key]
-
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -602,3 +592,11 @@ light_source {
 
 background { color rgb <1.0, 1.0, 1.0> }
 """
+
+
+def _symbol(label):
+    """Resolve a single-letter vertex vector from this module without eval()."""
+    key = str(label).strip().upper()
+    if len(key) != 1 or not key.isalpha() or key not in globals():
+        raise ValueError(f"unsupported vertex label: {label!r}")
+    return globals()[key]
