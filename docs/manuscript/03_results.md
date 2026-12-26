@@ -14,7 +14,7 @@ tetrahedron had four vertices, six unit edges, and its centroid at the origin.
 | Unit-edge package XYZ volume | 0.942809 |
 | Package volume scale factor after doubling each length | 8 |
 
-![The package plots four vertices of a regular tetrahedron around the Cartesian origin.](../../output/figures/ivm-tetrahedron.png){#fig:ivm-tetrahedron}
+![The package plots four vertices of a regular tetrahedron around the Cartesian origin.](figures/ivm-tetrahedron.png){#fig:ivm-tetrahedron}
 
 The JSON receipt records the actual round-trip and shifted-projection
 errors as well as the volume measurements before display rounding.

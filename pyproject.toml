@@ -67,6 +67,15 @@ ivm_xyz = ["py.typed"]
 line-length = 100
 target-version = ["py311", "py312", "py313"]
 
+[tool.coverage.run]
+source = ["ivm_xyz"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+precision = 2
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

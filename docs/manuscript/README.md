@@ -21,4 +21,8 @@ uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/
 ```
 
 The PDF, HTML, plot, numerical receipt, and validator reports are under
-`projects/working/ivm-xyz/output/`. [Template prerequisites](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/RUN_GUIDE.md)
+`projects/working/ivm-xyz/output/`. A committed copy of the generated plot is
+stored at `docs/manuscript/figures/ivm-tetrahedron.png` so the manuscript links
+resolve in a clean checkout; regenerate it with
+`MPLBACKEND=Agg python -m docs.reproduce_geometry` (writes
+`output/figures/ivm-tetrahedron.png`). [Template prerequisites](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/RUN_GUIDE.md)
