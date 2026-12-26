@@ -130,6 +130,24 @@ I,J,K,L,M,N = A+B, A+C, A+D, B+C, B+D, C+D
 O,P,Q,R,S,T = I+J, I+K, I+L, I+M, N+J, N+K
 U,V,W,X,Y,Z = N+L, N+M, J+L, L+M, M+K, K+J
 
+# Explicit allowlisted label -> Qvector map. Geometry labels from external or
+# generated data are resolved through this table without dynamic code execution.
+_GEOMETRY_LABELS = {
+    "A": A, "B": B, "C": C, "D": D, "E": E, "F": F, "G": G, "H": H,
+    "I": I, "J": J, "K": K, "L": L, "M": M, "N": N, "O": O, "P": P,
+    "Q": Q, "R": R, "S": S, "T": T, "U": U, "V": V, "W": W, "X": X,
+    "Y": Y, "Z": Z,
+}
+
+
+def _vector_for_label(label: str) -> "Qvector":
+    """Resolve an allowlisted A-Z geometry label without evaluating code."""
+    key = str(label).strip().upper()
+    try:
+        return _GEOMETRY_LABELS[key]
+    except KeyError as exc:
+        raise ValueError(f"unknown geometry label: {label!r}") from exc
+
 # OPPOSITE DIAGONALS
 # ZY WX
 # RV OS
@@ -244,7 +262,7 @@ class Cube (Polyhedron):
         verts = {}
         for vert_label in "abcdefgh":
             # keep the uppercase A-Z universe (namespace) unobstructed
-            verts[vert_label] = eval(vert_label.upper())
+            verts[vert_label] = _vector_for_label(vert_label)
                 
         self.name = "Cube"
         self.volume = 3  # per Concentric Hierarchy
@@ -313,7 +331,7 @@ class Octahedron (Polyhedron):
         verts = {}
         for vert_label in "ijklmn":
             # keep the uppercase A-Z universe unobstructed
-            verts[vert_label] = eval(vert_label.upper())
+            verts[vert_label] = _vector_for_label(vert_label)
 
         self.name = "Octahedron"
         self.volume = 4  # per Concentric Hierarchy
@@ -343,7 +361,7 @@ class RD (Polyhedron):
             verts = {}
             for vert_label in "abcdefghijklmn":
                 # keep the uppercase A-Z universe unobstructed
-                verts[vert_label] = eval(vert_label.upper())
+                verts[vert_label] = _vector_for_label(vert_label)
                 
             self.name = "RD"
             self.volume = 6  # per Concentric Hierarchy
@@ -510,7 +528,7 @@ class Struts(Polyhedron):
         # print("Suppressing disconnected edges")
         for f in self.faces:
             # print(f, self.center)
-            neighbor = self.center + eval(f[1][0].upper()) + eval(f[1][1].upper())
+            neighbor = self.center + _vector_for_label(f[1][0]) + _vector_for_label(f[1][1])
             # print("Neighbor=", neighbor)
             for layer in IVM:
                 if neighbor in IVM[layer]:
