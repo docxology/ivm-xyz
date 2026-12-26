@@ -1,0 +1,13 @@
+version = 1
+
+SPDX-PackageName = "ivm-xyz"
+SPDX-PackageVersion = "0.2.0"
+SPDX-PackageSupplier = "IVM-XYZ Contributors"
+SPDX-PackageDownloadLocation = "https://github.com/docxology/ivm-xyz"
+SPDX-PackageComment = "Python computational geometry package; MIT licensed"
+
+[[annotations]]
+path = ["src/**", "tests/**", "scripts/**", "docs/**", "examples/**", "archive/**", "working/**", "*.md", "*.cff", "*.toml", "*.yaml", "*.yml", "*.json", "uv.lock", "REUSE.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "IVM-XYZ Contributors"
+SPDX-License-Identifier = "MIT"
