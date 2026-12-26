@@ -29,6 +29,6 @@ def test_reuse_metadata_and_license_text_match_project() -> None:
     assert reuse["SPDX-PackageName"] == project["name"]
     assert reuse["SPDX-PackageVersion"] == project["version"]
     assert reuse["SPDX-PackageDownloadLocation"] == "https://github.com/docxology/ivm-xyz"
-    assert (ROOT / "LICENSES" / "MIT.txt").read_text(encoding="utf-8") == (ROOT / "LICENSE").read_text(
-        encoding="utf-8"
-    )
+    assert (ROOT / "LICENSES" / "MIT.txt").read_text(encoding="utf-8") == (
+        ROOT / "LICENSE"
+    ).read_text(encoding="utf-8")
