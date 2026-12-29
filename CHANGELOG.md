@@ -6,6 +6,12 @@ declared in `pyproject.toml`.
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions in the form `YYYY.MM.DD`, with an optional same-day revision. Earlier release identifiers remain unchanged.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

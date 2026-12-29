@@ -1,7 +1,7 @@
 version = 1
 
 SPDX-PackageName = "ivm-xyz"
-SPDX-PackageVersion = "0.2.0"
+SPDX-PackageVersion = "2026.12.29"
 SPDX-PackageSupplier = "IVM-XYZ Contributors"
 SPDX-PackageDownloadLocation = "https://github.com/docxology/ivm-xyz"
 SPDX-PackageComment = "Python computational geometry package; MIT licensed"
