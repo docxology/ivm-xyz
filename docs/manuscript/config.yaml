@@ -1,7 +1,7 @@
 paper:
   title: "Checking Cartesian and Quadray coordinate conventions in IVM-XYZ"
   subtitle: "Reproducible round trips and a regular tetrahedron"
-  version: "0.2.0"
+  version: "2026.12.29"
 authors:
   - name: IVM-XYZ Contributors
 publication:
