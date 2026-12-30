@@ -47,8 +47,8 @@ The package provides comprehensive vector operations including:
 
 ### Volume and Area Calculations
 - **Tetrahedron Volume**: Uses Euler's formula modified by Gerald de Jong for high-precision calculations; `Tetrahedron` and `make_tet` expose IVM- and XYZ-scaled volumes (see [MODULES.md](MODULES.md#tetrahedronpy), constant **`S3`** in [MODULES.md](MODULES.md#constantspy))
-- **Triangle Area**: `Triangle` / `make_tri` use **edge lengths** (Heron); for checks, compare to `Triangle(a,b,c).ivm_area()` / `.xyz_area()` for the same three lengths—not the parallelogram cross-product formula on two embedded edge vectors (that matches a different parameterization)
-- **Dual coordinate systems:** IVM-native values vs Cartesian-scaled values are related through the same geometric object; use **`S3`** where the code converts between IVM and XYZ numeric scales (see [TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md#precision-and-numerical-accuracy))
+- **Triangle area** uses Heron's formula on three edges. `xyz_area()` measures unit squares. A unit-edge equilateral triangle occupies `√3/4` square units, so `ivm_area()` divides the square-unit result by that area.
+- **Vector check** for `make_tri(v0, v1)` uses the triangle with vertices at the origin and the two Cartesian vector endpoints. Its XYZ area is half the magnitude of the cross product, `|v0 × v1| / 2`.
 - **Dual Coordinate Systems (frames)**: Conversions between XYZ and quadray/IVM coordinates are in the conversion module (see [API.md](API.md#conversion-module))
 
 ### Coordinate System Conversions

@@ -919,37 +919,29 @@ tri = Triangle(1, 1, 1)  # Equilateral triangle
 
 ###### `ivm_area()`
 
-Calculate area in IVM units using Heron's formula.
-
-**Returns**: `float` - Area in IVM units
-
-**Mathematical Formula** (Heron's Formula):
-```
-s = (a + b + c) / 2
-area = √(s * (s - a) * (s - b) * (s - c))
-```
-
-**Example**:
-```python
-tri = Triangle(1, 1, 1)
-ivm_area = tri.ivm_area()
-```
+Return the area in units of an equilateral triangle with edge length one.
+A unit triangle has height √3/2 and area √3/4 in square units, so
+`ivm_area = xyz_area / (√3/4)`.
 
 ###### `xyz_area()`
 
-Calculate area in XYZ units (converted from IVM).
+Return the Euclidean area in squares whose sides have length one. Heron's
+formula uses the semiperimeter `s` and the three edge lengths in the same unit.
 
-**Returns**: `float` - Area in XYZ units
-
-**Mathematical Formula**:
+```text
+s = (a + b + c) / 2
+xyz_area = √(s * (s - a) * (s - b) * (s - c))
 ```
-xyz_area = ivm_area / S3
-```
 
-**Example**:
+Both methods return zero for degenerate triangles. The tetrahedron volume
+factor `S3` applies only to volumes.
+
 ```python
+from ivm_xyz import Triangle
+
 tri = Triangle(1, 1, 1)
-xyz_area = tri.xyz_area()
+ivm_area = tri.ivm_area()  # 1
+xyz_area = tri.xyz_area()  # sqrt(3) / 4
 ```
 
 ---
@@ -983,7 +975,7 @@ from ivm_xyz.core.vectors import Vector
 
 v1 = Vector((1, 0, 0))
 v2 = Vector((0, 1, 0))
-ivm_area, xyz_area = make_tri(v1, v2)
+ivm_area, xyz_area = make_tri(v1, v2)  # 2 / sqrt(3), 1 / 2
 ```
 
 ---

@@ -7,10 +7,13 @@ from __future__ import annotations
 from math import isfinite, sqrt
 from typing import TYPE_CHECKING, Tuple
 
-from ivm_xyz.core.constants import S3
+from ivm_xyz.core.constants import ROOT3
 
 if TYPE_CHECKING:
     from ivm_xyz.core.vectors import Vector
+
+# A unit-edge equilateral triangle has height sqrt(3)/2 in Cartesian units.
+_UNIT_TRIANGLE_AREA = ROOT3 / 4
 
 # Relative tolerance for the floating-point triangle-inequality check so that
 # collinear inputs computed through vector lengths are accepted as degenerate.
@@ -22,7 +25,8 @@ class Triangle:
     Represents a triangle, facilitating the calculation of areas
     in both IVM and XYZ coordinate systems.
 
-    Assumes an equilateral triangle for simplification.
+    Edges use a shared length unit. XYZ measures area in unit squares
+    and IVM measures area in equilateral triangles of unit edge.
 
     Attributes:
         a, b, c: Edge lengths of the triangle
@@ -55,24 +59,26 @@ class Triangle:
         """
         Calculate area using the IVM system.
 
-        Uses Heron's formula for area calculation. Degenerate triangles whose
-        longest edge equals the sum of the other two return ``0.0``.
+        Divide the square-unit area by the area of one unit-edge
+        equilateral triangle. Degenerate triangles return ``0.0``.
 
         Returns:
             float: Area in IVM units
         """
-        s = (self.a + self.b + self.c) / 2
-        product = s * (s - self.a) * (s - self.b) * (s - self.c)
-        return sqrt(max(product, 0.0))
+        return self.xyz_area() / _UNIT_TRIANGLE_AREA
 
     def xyz_area(self) -> float:
         """
         Calculate area using the XYZ system.
 
+        Heron's formula gives the area directly in squared edge units.
+
         Returns:
-            float: Area in XYZ units (converted from IVM)
+            float: Area in unit squares, or zero for a degenerate triangle.
         """
-        return self.ivm_area() / S3
+        s = (self.a + self.b + self.c) / 2
+        product = s * (s - self.a) * (s - self.b) * (s - self.c)
+        return sqrt(max(product, 0.0))
 
 
 def make_tri(v0: Vector, v1: Vector) -> Tuple[float, float]:
@@ -84,7 +90,7 @@ def make_tri(v0: Vector, v1: Vector) -> Tuple[float, float]:
         v1: Second vector (must have length() method)
 
     Returns:
-        tuple: (ivm_area, xyz_area)
+        tuple: (ivm_area, xyz_area) in unit equilateral triangles and unit squares.
     """
     tri = Triangle(v0.length(), v1.length(), (v1 - v0).length())
     return tri.ivm_area(), tri.xyz_area()

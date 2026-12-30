@@ -135,11 +135,13 @@ ivm_vol = √((addopen - addclosed - addopposite) / 2)
 
 ### Heron's Formula
 
-Triangle area calculation:
+Given lengths in a common unit, XYZ counts unit squares and IVM counts
+unit-edge equilateral triangles.
 
-```
+```text
 s = (a + b + c) / 2
-area = √(s × (s - a) × (s - b) × (s - c))
+xyz_area = √(s × (s - a) × (s - b) × (s - c))
+ivm_area = 4 × xyz_area / √3
 ```
 
 ### Quadray Conversion

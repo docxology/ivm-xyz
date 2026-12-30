@@ -226,7 +226,7 @@ All methods and classes are fully documented:
 - **Plots:** `PolyhedronPlotter` default directory is `outputs/plots` (`DEFAULT_PLOT_OUTPUT_DIR`); legacy `images/` remains valid if you pass `output_folder="images"`.
 - **Logs / reports:** `scripts/test_runner.py` → `outputs/logs/test_results.log`, `outputs/reports/test_report.txt`; comprehensive report → `outputs/reports/COMPREHENSIVE_TEST_REPORT.md`.
 - **Env:** `IVM_XYZ_OUTPUT_ROOT` relocates orchestrator outputs (see `examples/orchestrators/config.py`).
-- **Checks:** `orch_conversion_roundtrip.py` and `orch_triangle_make_tri.py` support `--check` with `--rtol` / `--atol` (triangle check compares `make_tri` to `Triangle(a,b,c).ivm_area()` / `.xyz_area()` for the same edge lengths, not the parallelogram cross product).
+- **Checks:** `orch_conversion_roundtrip.py` and `orch_triangle_make_tri.py` support `--check` with `--rtol` / `--atol`. The triangle check compares `make_tri` with half the cross-product magnitude expressed in both area units.
 
 ## Documentation Maintenance
 

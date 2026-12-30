@@ -159,18 +159,18 @@ class FunctionalVerificationTests(unittest.TestCase):
         # Equilateral triangle
         tri1 = Triangle(1, 1, 1)
         area1 = tri1.ivm_area()
-        self.assertGreater(area1, 0)
+        self.assertAlmostEqual(area1, 1.0)
         logger.info(f"  ✓ Equilateral triangle IVM area: {area1:.6f}")
 
         # Right triangle
         tri2 = Triangle(3, 4, 5)
-        area2 = tri2.ivm_area()
+        area2 = tri2.xyz_area()
         self.assertAlmostEqual(area2, 6.0, places=5)
-        logger.info(f"  ✓ Right triangle area: {area2:.6f}")
+        logger.info(f"  ✓ Right triangle XYZ area: {area2:.6f}")
 
         # XYZ area conversion
         xyz_area = tri1.xyz_area()
-        self.assertAlmostEqual(xyz_area, area1 / S3, places=5)
+        self.assertAlmostEqual(xyz_area, sqrt(3) / 4, places=5)
         logger.info(f"  ✓ XYZ area conversion: {xyz_area:.6f}")
 
         logger.info("✓ All triangle calculations verified")
