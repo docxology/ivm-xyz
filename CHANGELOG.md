@@ -6,6 +6,13 @@ declared in `pyproject.toml`.
 
 ## [Unreleased]
 
+### Fixed
+
+- Correct triangle areas returned by `Triangle` and `make_tri` (#66).
+  XYZ now reports square units using Heron's formula. IVM counts unit-edge
+  equilateral triangles. Callers using the old `ivm_area()` for ordinary
+  Euclidean area should use `xyz_area()`. Volume conversions are unchanged.
+
 ## [2026.12.29] (planned)
 
 ### Changed

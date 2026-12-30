@@ -60,3 +60,10 @@ The [manuscript build](docs/manuscript/README.md) writes its readers and validat
 - `working/` is gitignored for new files, but five reference forks under `working/forked_from_SoT/` are tracked in the index (outside the lint/format surface, like `archive/`).
 - `scripts/test_runner.py` resolves the repository root, switches cwd there for discovery, and writes logs and reports under `outputs/logs/` and `outputs/reports/`.
 - `PolyhedronPlotter` and library defaults use **`outputs/plots/`**; **`images/`** is only for explicit legacy overrides.
+
+## Maintenance
+
+- Never put secrets in tracked files.
+- Do not force-push or move existing tags.
+- Do not bypass failing validation checks. Fix the failure and rerun the checks.
+- Never edit generated artifacts by hand. Regenerate them from their sources.

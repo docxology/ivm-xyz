@@ -2,7 +2,7 @@
 
 Comprehensive documentation for all modules in the IVM-XYZ package.
 
-**Concepts (where to look):** IVM vs XYZ numeric units use the constant **`S3`** (see [constants.py](#constantspy) and [BACKGROUND.md](BACKGROUND.md)). Tetrahedron and triangle objects expose **both** IVM-native and XYZ-scaled areas/volumes where applicable. For coordinate conversion between frames, see [conversion module](#conversion-module). Theory and Fuller / Synergetics context: [BACKGROUND.md](BACKGROUND.md); full signatures: [API.md](API.md).
+**Concepts (where to look):** Tetrahedron volumes use `S3` (see [constants.py](#constantspy)). [Triangle areas](#trianglepy) use the area of a unit-edge equilateral triangle. For coordinate conversion between frames, see [conversion module](#conversion-module). Theory and Fuller / Synergetics context: [BACKGROUND.md](BACKGROUND.md); full signatures: [API.md](API.md).
 
 **Layout in the tree:** the installable package and each subpackage include a short `README.md` and `AGENTS.md` (start at [../ivm_xyz/AGENTS.md](../ivm_xyz/AGENTS.md); [../ivm_xyz/core/AGENTS.md](../ivm_xyz/core/AGENTS.md), [../ivm_xyz/conversion/AGENTS.md](../ivm_xyz/conversion/AGENTS.md), [../ivm_xyz/polyhedra/AGENTS.md](../ivm_xyz/polyhedra/AGENTS.md), [../ivm_xyz/visualization/AGENTS.md](../ivm_xyz/visualization/AGENTS.md)).
 
@@ -329,15 +329,15 @@ Represents a triangle with three edge lengths.
 **Methods**:
 
 - `__init__(a, b, c)`: Initialize with three edge lengths
-- `ivm_area()`: Calculate area in IVM units using Heron's formula
-- `xyz_area()`: Calculate area in XYZ units (converted from IVM)
+- `ivm_area()` measures area in unit-edge equilateral triangles.
+- `xyz_area()` measures area in unit squares.
 
-**Mathematical Background**:
-Uses Heron's formula:
-```
+Heron's formula gives the square-unit area first.
+
+```text
 s = (a + b + c) / 2
-area = sqrt(s * (s - a) * (s - b) * (s - c))
-xyz_area = ivm_area / S3
+xyz_area = sqrt(s * (s - a) * (s - b) * (s - c))
+ivm_area = xyz_area / (sqrt(3) / 4)
 ```
 
 **Example**:
