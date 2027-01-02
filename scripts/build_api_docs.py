@@ -92,22 +92,13 @@ def _package_roots(root: Path, packages: list[str], source: str | None) -> list[
     return candidates
 
 
-def _detected_packages(root: Path) -> list[str]:
-    path = root / "pyproject.toml"
-    packages: list[str] = []
-    if path.is_file():
-        try:
-            data = tomllib.loads(path.read_text(encoding="utf-8"))
-        except (OSError, tomllib.TOMLDecodeError):
-            data = {}
-        name = (
-            (data.get("project") or {}).get("name")
-            if isinstance(data.get("project"), dict)
-            else None
-        )
-        if isinstance(name, str):
-            packages.append(name.replace("-", "_"))
-    return packages
+def _read_project_metadata(root: Path) -> dict[str, object]:
+    try:
+        data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return {}
+    project = data.get("project")
+    return project if isinstance(project, dict) else {}
 
 
 def _render_module(
@@ -166,7 +157,14 @@ def _render_module(
     return "\n".join(lines), [module_label]
 
 
-def generate(root: Path, packages: list[str], source: str | None, version: str | None) -> str:
+def generate(
+    root: Path,
+    packages: list[str],
+    source: str | None,
+    version: str | None,
+    *,
+    display_name: str | None = None,
+) -> str:
     roots = _package_roots(root, packages, source)
     records: list[tuple[str, str]] = []
     for package_root in roots:
@@ -178,7 +176,7 @@ def generate(root: Path, packages: list[str], source: str | None, version: str |
                 records.append((labels[0], rendered))
     records.sort(key=lambda item: item[0])
     lines = [
-        f"# API Reference — `{root.name}`",
+        f"# API Reference — `{display_name or root.name}`",
         "",
         _HEADER,
         f"Package version: `{version or 'unknown'}`",
@@ -206,19 +204,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", default=None)
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    packages = args.package or _detected_packages(root)
-    version = args.version
-    if not version:
-        try:
-            data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-            version = (data.get("project") or {}).get("version")
-        except (OSError, tomllib.TOMLDecodeError):
-            version = None
-    # Present the repository name rather than a worktree directory name.
-    display_name = root.name.removeprefix("compliance-")
-    content = generate(root, packages, args.source, version).replace(
-        f"# API Reference — `{root.name}`", f"# API Reference — `{display_name}`", 1
-    )
+    project = _read_project_metadata(root)
+    name = project.get("name")
+    detected_packages = [name.replace("-", "_")] if isinstance(name, str) and name else []
+    packages = args.package or detected_packages
+    project_version = project.get("version")
+    version = args.version or (project_version if isinstance(project_version, str) else None)
+    display_name = name if isinstance(name, str) and name else root.name.removeprefix("compliance-")
+    content = generate(root, packages, args.source, version, display_name=display_name)
     index = root / "docs" / "api" / "index.md"
     if args.check:
         if not index.is_file() or index.read_text(encoding="utf-8") != content:
