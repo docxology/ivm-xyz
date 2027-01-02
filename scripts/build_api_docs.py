@@ -95,7 +95,7 @@ def _package_roots(root: Path, packages: list[str], source: str | None) -> list[
 def _read_project_metadata(root: Path) -> dict[str, object]:
     try:
         data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-    except (OSError, tomllib.TOMLDecodeError):
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError):
         return {}
     project = data.get("project")
     return project if isinstance(project, dict) else {}

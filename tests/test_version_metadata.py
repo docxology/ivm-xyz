@@ -58,3 +58,24 @@ def test_api_reference_check_works_in_a_renamed_checkout(tmp_path: Path) -> None
     assert result.returncode == 0, result.stderr
     index = renamed / "docs" / "api" / "index.md"
     assert index.read_text(encoding="utf-8").splitlines()[0] == "# API Reference — `ivm-xyz`"
+
+
+def test_api_reference_keeps_explicit_metadata_when_toml_cannot_decode(tmp_path: Path) -> None:
+    (tmp_path / "pyproject.toml").write_bytes(b"\xff")
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_api_docs.py"),
+            "--root",
+            str(tmp_path),
+            "--package",
+            "ivm_xyz",
+            "--version",
+            "2.3.4",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.splitlines()[0] == f"# API Reference — `{tmp_path.name}`"
+    assert "Package version: `2.3.4`" in result.stdout
