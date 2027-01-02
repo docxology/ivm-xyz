@@ -88,36 +88,38 @@ class PolyhedronPlotter:
             file_name: Name of the file to save the plot as
         """
         fig = plt.figure(figsize=(10, 8))
-        ax = fig.add_subplot(111, projection="3d")
+        try:
+            ax = fig.add_subplot(111, projection="3d")
 
-        vtx = [[vertices[i] for i in face] for face in faces]
+            vtx = [[vertices[i] for i in face] for face in faces]
 
-        poly = Poly3DCollection(
-            vtx, facecolors="skyblue", linewidths=0.5, edgecolors="darkblue", alpha=0.5
-        )
-        ax.add_collection3d(poly)
+            poly = Poly3DCollection(
+                vtx, facecolors="skyblue", linewidths=0.5, edgecolors="darkblue", alpha=0.5
+            )
+            ax.add_collection3d(poly)
 
-        for i, (x, y, z) in enumerate(vertices):
-            ax.scatter(x, y, z, color="darkred", s=100, edgecolors="black", zorder=5)
-            ax.text(x, y, z, f"  V{i+1} ({x}, {y}, {z})", color="black")
+            for i, (x, y, z) in enumerate(vertices):
+                ax.scatter(x, y, z, color="darkred", s=100, edgecolors="black", zorder=5)
+                ax.text(x, y, z, f"  V{i+1} ({x}, {y}, {z})", color="black")
 
-        ax.set_xlabel("X Axis", fontsize=12)
-        ax.set_ylabel("Y Axis", fontsize=12)
-        ax.set_zlabel("Z Axis", fontsize=12)
+            ax.set_xlabel("X Axis", fontsize=12)
+            ax.set_ylabel("Y Axis", fontsize=12)
+            ax.set_zlabel("Z Axis", fontsize=12)
 
-        ax.set_xlim([min(v[0] for v in vertices) - 1, max(v[0] for v in vertices) + 1])
-        ax.set_ylim([min(v[1] for v in vertices) - 1, max(v[1] for v in vertices) + 1])
-        ax.set_zlim([min(v[2] for v in vertices) - 1, max(v[2] for v in vertices) + 1])
+            ax.set_xlim([min(v[0] for v in vertices) - 1, max(v[0] for v in vertices) + 1])
+            ax.set_ylim([min(v[1] for v in vertices) - 1, max(v[1] for v in vertices) + 1])
+            ax.set_zlim([min(v[2] for v in vertices) - 1, max(v[2] for v in vertices) + 1])
 
-        plt.title(title, fontsize=14, fontweight="bold")
-        plt.tight_layout()
+            plt.title(title, fontsize=14, fontweight="bold")
+            plt.tight_layout()
 
-        if save:
-            os.makedirs(self.output_folder, exist_ok=True)
-            plt.savefig(os.path.join(self.output_folder, file_name))
-        else:  # pragma: no cover - interactive display, not exercised headlessly
-            plt.show()
-        plt.close(fig)
+            if save:
+                os.makedirs(self.output_folder, exist_ok=True)
+                plt.savefig(os.path.join(self.output_folder, file_name))
+            else:  # pragma: no cover - interactive display, not exercised headlessly
+                plt.show()
+        finally:
+            plt.close(fig)
 
     @staticmethod
     def _render_frame(fig: Figure) -> "np.ndarray":
