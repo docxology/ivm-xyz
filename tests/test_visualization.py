@@ -48,6 +48,26 @@ class TestPolyhedronPlotter(unittest.TestCase):
         file_path = os.path.join(self.temp_dir, "test_plot.png")
         self.assertTrue(os.path.exists(file_path))
 
+    def test_plot_save_error_closes_only_its_figure(self):
+        """A real save failure leaves previously open figures alone."""
+        from matplotlib import pyplot as plt
+
+        previous = plt.figure()
+        self.addCleanup(plt.close, previous)
+        before = set(plt.get_fignums())
+        try:
+            with self.assertRaises(FileNotFoundError):
+                self.plotter.plot_polyhedron(
+                    SIMPLE_TET_VERTICES,
+                    SIMPLE_TET_FACES,
+                    save=True,
+                    file_name="missing/subdirectory.png",
+                )
+            self.assertEqual(set(plt.get_fignums()), before)
+        finally:
+            for number in set(plt.get_fignums()) - before:
+                plt.close(number)
+
     @unittest.skipUnless(HAS_IMAGEIO, "imageio required for animation")
     def test_animate_polyhedron_creates_gif(self):
         """animate_polyhedron(save=True) renders frames and writes a GIF.
